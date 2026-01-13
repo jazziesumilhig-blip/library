@@ -3,11 +3,10 @@ import sqlite3
 import os
 
 app = Flask(__name__)
-app.secret_key = "SUPER_SECRET_KEY_123"
+app.secret_key = "SECRET_JASMINE"
 
-# ==========================
+
 # SQLITE DATABASE SETUP
-# ==========================
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DB_PATH = os.path.join(BASE_DIR, "library.db")
 
@@ -30,9 +29,8 @@ with get_db_connection() as conn:
     """)
     conn.commit()
 
-# ==========================
+
 # ROUTES
-# ==========================
 @app.route("/")
 def index():
     return redirect(url_for("register_book"))
@@ -85,3 +83,4 @@ def book_list():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
